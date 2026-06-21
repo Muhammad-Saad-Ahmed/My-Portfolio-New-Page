@@ -225,102 +225,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* RECRUITER FAST PASS PANEL */}
-          <div className="space-y-3 bg-slate-900/20 border border-white/5 p-4 rounded-2xl relative">
-            <div className="flex justify-between items-center">
-              <span className="text-[9px] uppercase font-mono tracking-widest text-[#a3b3cc] font-bold flex items-center gap-1">
-                <Terminal className="w-3 h-3 text-cyan-400" /> RECRUITER PASS-KEY MATRIX
-              </span>
-            </div>
-
-            <div className="text-[11px] text-slate-400 leading-relaxed">
-              Skip traditional parsers. Instantly copy optimized resume profiles or save persistent offline modes securely.
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <button
-                onClick={copyFullTextResume}
-                id="btn-copy-plain-resume"
-                className="py-2.5 px-3 bg-slate-900 hover:bg-slate-850 border border-white/10 hover:border-cyan-500/20 rounded-xl text-xs font-semibold text-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                COPY TEXT
-              </button>
-
-              <button
-                onClick={copyJSONResume}
-                id="btn-copy-json"
-                className="py-2.5 px-3 bg-slate-900 hover:bg-slate-850 border border-white/10 hover:border-indigo-500/20 rounded-xl text-xs font-semibold text-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                <Code2 className="w-3.5 h-3.5 text-indigo-400" />
-                COPY JSON
-              </button>
-            </div>
-
-            <div className="pt-2 border-t border-white/5 flex flex-col gap-2">
-              <div className="flex justify-between items-center">
-                <span className="text-[10px] font-mono text-slate-400">Offline Snapstate:</span>
-                {cacheStatus === "saved" ? (
-                  <span className="text-[9px] uppercase font-mono px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/15 font-bold flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> SYNCHRONIZED
-                  </span>
-                ) : cacheStatus === "storing" ? (
-                  <span className="text-[9px] uppercase font-mono text-amber-400 animate-pulse font-bold">
-                    CACHING DATABOUNDS...
-                  </span>
-                ) : (
-                  <span className="text-[9px] uppercase font-mono text-slate-500 font-bold">
-                    NOT CONFIGURED
-                  </span>
-                )}
-              </div>
-
-              <div className="flex gap-2">
-                <button
-                  onClick={enablePersistentCacheMock}
-                  id="btn-enable-cache-offline"
-                  className="flex-1 py-1.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold rounded-lg text-[10px] font-mono tracking-wider transition-all cursor-pointer text-center uppercase"
-                >
-                  SAVE OFFLINE SNAPSHOT
-                </button>
-                {cacheStatus === "saved" && (
-                  <button
-                    onClick={clearPersistentCache}
-                    id="btn-clear-cache"
-                    className="px-2.5 bg-slate-900 border border-white/5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/5 rounded-lg text-xs transition cursor-pointer"
-                    title="Clear Offline Cache"
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
-
-              {/* Cache logger console simulator */}
-              {cacheLogs.length > 0 && (
-                <div className="bg-slate-950 border border-white/10 p-2 rounded-lg font-mono text-[9px] text-slate-300 max-h-[100px] overflow-y-auto mt-1">
-                  <div className="text-[8px] uppercase font-semibold text-slate-500 pb-1 border-b border-white/5 mb-1 flex justify-between">
-                    <span>Cache System Sink logs</span>
-                  </div>
-                  <div className="space-y-0.5">
-                    {cacheLogs.map((log, index) => (
-                      <div
-                        key={index}
-                        className={
-                          log.startsWith("✅") || log.startsWith("💾")
-                            ? "text-emerald-400"
-                            : log.startsWith("⚡") || log.startsWith("🏁")
-                            ? "text-cyan-400"
-                            : "text-slate-400"
-                        }
-                      >
-                        {log}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
         </div>
 
         {/* Right Column Section: Content Panel & Sandbox */}
@@ -603,6 +507,111 @@ export default function App() {
               </motion.div>
             )}
 
+          </div>
+
+          {/* RECRUITER FAST PASS PANEL - Repositioned to the footer of the right content column */}
+          <div className="space-y-3 bg-[#0a0f1d] border border-slate-800 p-5 rounded-2xl relative mt-4">
+            <div className="flex justify-between items-center border-b border-white/5 pb-2">
+              <span className="text-[10px] uppercase font-mono tracking-widest text-[#94a3b8] font-bold flex items-center gap-1.5">
+                <Terminal className="w-3.5 h-3.5 text-cyan-400" /> RECRUITER PASS-KEY MATRIX
+              </span>
+              <span className="text-[9px] uppercase font-mono text-slate-500">Workspace Fast-Action</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div className="md:col-span-6 space-y-1">
+                <p className="text-xs text-slate-300 font-medium">Bypass ATS & Legacy Parsers</p>
+                <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
+                  Instantly copy pre-segmented plaintext format or valid raw JSON. Or capture a synchronized offline state directly into the browser memory.
+                </p>
+              </div>
+
+              <div className="md:col-span-6 flex flex-col gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={copyFullTextResume}
+                    id="btn-copy-plain-resume"
+                    className="py-2.5 px-3 bg-slate-900 hover:bg-slate-850 border border-white/10 hover:border-cyan-500/20 rounded-xl text-xs font-semibold text-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    COPY TEXT
+                  </button>
+
+                  <button
+                    onClick={copyJSONResume}
+                    id="btn-copy-json"
+                    className="py-2.5 px-3 bg-slate-900 hover:bg-slate-850 border border-white/10 hover:border-indigo-500/20 rounded-xl text-xs font-semibold text-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <Code2 className="w-3.5 h-3.5 text-indigo-400" />
+                    COPY JSON
+                  </button>
+                </div>
+
+                <div className="pt-2 border-t border-slate-850 flex flex-col gap-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-[10px] font-mono text-slate-400">Offline Snapstate:</span>
+                    {cacheStatus === "saved" ? (
+                      <span className="text-[9px] uppercase font-mono px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/15 font-bold flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> SYNCHRONIZED
+                      </span>
+                    ) : cacheStatus === "storing" ? (
+                      <span className="text-[9px] uppercase font-mono text-amber-400 animate-pulse font-bold">
+                        CACHING DATA...
+                      </span>
+                    ) : (
+                      <span className="text-[9px] uppercase font-mono text-slate-500 font-bold">
+                        NOT CONFIGURED
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button
+                      onClick={enablePersistentCacheMock}
+                      id="btn-enable-cache-offline"
+                      className="flex-1 py-1.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold rounded-lg text-[10px] font-mono tracking-wider transition-all cursor-pointer text-center uppercase"
+                    >
+                      SAVE OFFLINE SNAPSHOT
+                    </button>
+                    {cacheStatus === "saved" && (
+                      <button
+                        onClick={clearPersistentCache}
+                        id="btn-clear-cache"
+                        className="px-2.5 bg-slate-900 border border-white/5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/5 rounded-lg text-xs transition cursor-pointer"
+                        title="Clear Offline Cache"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Cache logger console simulator */}
+            {cacheLogs.length > 0 && (
+              <div className="bg-slate-950 border border-white/10 p-2 rounded-lg font-mono text-[9px] text-slate-300 max-h-[100px] overflow-y-auto mt-1">
+                <div className="text-[8px] uppercase font-semibold text-slate-500 pb-1 border-b border-white/5 mb-1 flex justify-between">
+                  <span>Cache System Sink logs</span>
+                </div>
+                <div className="space-y-0.5">
+                  {cacheLogs.map((log, index) => (
+                    <div
+                      key={index}
+                      className={
+                        log.startsWith("✅") || log.startsWith("💾")
+                          ? "text-emerald-400"
+                          : log.startsWith("⚡") || log.startsWith("🏁")
+                          ? "text-cyan-400"
+                          : "text-slate-400"
+                      }
+                    >
+                      {log}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Footer inside main card */}
